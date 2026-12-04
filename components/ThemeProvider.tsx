@@ -22,9 +22,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const initial: Theme =
       stored === "dark" || stored === "light"
         ? stored
-        : window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
+        : "light";
     document.documentElement.classList.toggle("dark", initial === "dark");
     const raf = requestAnimationFrame(() => setTheme(initial));
     return () => cancelAnimationFrame(raf);

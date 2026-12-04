@@ -10,24 +10,16 @@ import { useTheme } from "./ThemeProvider";
 export function Header() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [menuVisible, setMenuVisible] = useState(false);
   const [timeStr, setTimeStr] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
 
   const closeMenu = useCallback(() => {
-    setMenuVisible(false);
-    // Wait for exit animation before unmounting
-    setTimeout(() => setMenuOpen(false), 220);
+    setMenuOpen(false);
   }, []);
 
   const openMenu = useCallback(() => {
     setMenuOpen(true);
-    // Trigger entrance animation on next frame
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => setMenuVisible(true));
-    });
   }, []);
 
   // Live city clock
@@ -38,7 +30,6 @@ export function Header() {
           timeZone: portfolioData.profile.timezone,
           hour: "2-digit",
           minute: "2-digit",
-          second: "2-digit",
           hour12: false,
         }).format(new Date());
         setTimeStr(formatted);
@@ -47,18 +38,8 @@ export function Header() {
       }
     };
     updateClock();
-    const id = setInterval(updateClock, 1000);
+    const id = setInterval(updateClock, 60_000);
     return () => clearInterval(id);
-  }, []);
-
-  // Scroll listener for wordmark -> "/" morph + header border
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   // Close menu on Escape or outside click
@@ -98,38 +79,16 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 h-14 transition-all duration-300 bg-[var(--bg)]/85 backdrop-blur-md ${
-        scrolled
-          ? "border-b border-[var(--border)]"
-          : "border-b border-transparent"
-      }`}
+      className="fixed inset-x-0 top-0 z-50 h-14 bg-[var(--bg)]/85 backdrop-blur-md"
     >
-      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-5 sm:px-8">
-        {/* Left: Wordmark morphing to "/" on scroll */}
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-6">
+        {/* Left: Wordmark */}
         <Link
           href="/"
           aria-label={`${portfolioData.profile.name} — Home`}
-          className="relative flex h-8 items-center text-[17px] font-semibold tracking-[-0.03em] text-[var(--fg)]"
+          className="flex h-8 items-center text-[17px] font-semibold tracking-[-0.03em] text-[var(--fg)]"
         >
-          <span
-            className={`transition-all duration-300 ${
-              scrolled
-                ? "pointer-events-none -translate-y-1 opacity-0"
-                : "translate-y-0 opacity-100"
-            }`}
-          >
-            {portfolioData.profile.wordmark}
-          </span>
-          <span
-            aria-hidden={!scrolled}
-            className={`absolute left-0 flex h-7 w-7 items-center justify-center text-xl font-medium transition-all duration-300 ${
-              scrolled
-                ? "translate-y-0 opacity-100"
-                : "pointer-events-none translate-y-1 opacity-0"
-            }`}
-          >
-            /
-          </span>
+          {portfolioData.profile.wordmark}
         </Link>
 
         {/* Right: Clock, Contact pill, Theme toggle, Menu */}
@@ -187,15 +146,11 @@ export function Header() {
             <span>{menuOpen ? "Close" : "Menu"}</span>
           </button>
 
-          {/* Floating Dark Menu Card with entrance/exit animation */}
+          {/* Floating Dark Menu Card */}
           {menuOpen && (
             <nav
               aria-label="Primary navigation"
-              className={`absolute right-0 top-11 w-72 sm:w-80 rounded-2xl bg-[var(--menu-bg)] p-6 text-[var(--menu-fg)] shadow-2xl ring-1 ring-white/10 transition-all duration-200 ease-out origin-top-right ${
-                menuVisible
-                  ? "opacity-100 scale-100 translate-y-0"
-                  : "opacity-0 scale-[0.92] -translate-y-1"
-              }`}
+              className="absolute right-0 top-11 w-72 rounded-2xl bg-[var(--menu-bg)] p-6 text-[var(--menu-fg)] shadow-2xl ring-1 ring-white/10 sm:w-80"
             >
               <ul className="space-y-2.5 border-b border-white/10 pb-5">
                 {navItems.map((item) => {

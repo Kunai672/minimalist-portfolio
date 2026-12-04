@@ -46,10 +46,10 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
             href={`/work/${project.slug}`}
             className="group block space-y-5"
           >
-            <div className="aspect-[16/11] w-full overflow-hidden rounded-2xl border border-[var(--border)]">
+            <div className="aspect-[16/11] w-full overflow-hidden rounded-[10px] border border-[var(--border)]">
               <ProjectArtwork
                 project={project}
-                className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
+                className="h-full w-full transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>
 

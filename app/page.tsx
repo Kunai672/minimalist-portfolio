@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { HomeIntroStage } from "@/components/HomeIntroStage";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { CapabilitiesMarquee } from "@/components/CapabilitiesMarquee";
 
 export default function HomePage() {
@@ -11,8 +10,6 @@ export default function HomePage() {
   return (
     <>
       <HomeIntroStage />
-
-      <TestimonialsSection />
 
       <CapabilitiesMarquee />
 

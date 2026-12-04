@@ -1,152 +1,149 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import type { FocusEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
-export function TestimonialsSection() {
+export function TestimonialsSection({
+  compact = false,
+  active = true,
+}: {
+  compact?: boolean;
+  active?: boolean;
+}) {
   const { testimonials } = portfolioData;
   const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const progressRef = useRef<number>(0);
-  const rafRef = useRef<number>(0);
-  const startTimeRef = useRef<number>(0);
-  const CYCLE_DURATION = 6000; // ms
+  const [pointerOver, setPointerOver] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
+  const paused = pointerOver || focusWithin;
 
-  // Animated progress bar + auto-cycle
   useEffect(() => {
-    if (!testimonials.enabled || testimonials.items.length <= 1) return;
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReduced) {
-      // Still auto-cycle, just without animation
-      const id = setInterval(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.items.length);
-      }, CYCLE_DURATION);
-      return () => clearInterval(id);
+    if (
+      !active ||
+      paused ||
+      testimonials.items.length < 2 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
     }
 
-    startTimeRef.current = performance.now();
-
-    function tick(now: number) {
-      const elapsed = now - startTimeRef.current;
-      const pct = Math.min(elapsed / CYCLE_DURATION, 1);
-      progressRef.current = pct;
-      setProgress(pct);
-
-      if (pct >= 1) {
-        // Advance to next testimonial
-        setActiveIndex((prev) => (prev + 1) % testimonials.items.length);
-        startTimeRef.current = now;
-        progressRef.current = 0;
-        setProgress(0);
-      }
-
-      rafRef.current = requestAnimationFrame(tick);
-    }
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [testimonials.enabled, testimonials.items.length, activeIndex]);
-
-  const handleTabClick = useCallback((idx: number) => {
-    setActiveIndex(idx);
-    setProgress(0);
-    requestAnimationFrame(() => {
-      startTimeRef.current = performance.now();
-    });
-  }, []);
+    const timeout = window.setTimeout(() => {
+      setActiveIndex((current) => (current + 1) % testimonials.items.length);
+    }, 7000);
+    return () => window.clearTimeout(timeout);
+  }, [active, activeIndex, paused, testimonials.items.length]);
 
   if (!testimonials.enabled || testimonials.items.length === 0) {
     return null;
   }
 
   const current = testimonials.items[activeIndex];
+  const interactionProps = {
+    onPointerEnter: () => setPointerOver(true),
+    onPointerLeave: () => setPointerOver(false),
+    onFocusCapture: () => setFocusWithin(true),
+    onBlurCapture: (event: FocusEvent<HTMLElement>) => {
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+        setFocusWithin(false);
+      }
+    },
+  };
+
+  const content = (
+    <div
+      className={`grid grid-cols-1 items-start gap-8 text-left md:grid-cols-12 ${
+        compact
+          ? "w-full max-w-7xl md:gap-x-12"
+          : "lg:gap-x-16"
+      }`}
+      {...interactionProps}
+    >
+      <p className="font-display text-3xl leading-snug tracking-tight text-balance md:col-span-5 md:text-4xl">
+        {testimonials.heading}
+      </p>
+
+      <div className="md:col-span-7 md:pt-2">
+        <div className="relative border-b border-[var(--border)]">
+          <div className="flex flex-wrap gap-6 pb-4">
+            {testimonials.items.map((item, index) => {
+              const selected = index === activeIndex;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setActiveIndex(index)}
+                  className={`relative cursor-pointer pb-2 text-sm font-medium ${
+                    selected
+                      ? "text-[var(--fg)]"
+                      : "text-[var(--muted)] hover:text-[var(--fg)]"
+                  }`}
+                >
+                  {item.label}
+                  {selected && active && (
+                    <span
+                      aria-hidden="true"
+                      key={item.id}
+                      className="testimonial-progress absolute -bottom-px left-0 h-0.5 w-full bg-[var(--fg)]"
+                      style={{
+                        animationPlayState: paused ? "paused" : "running",
+                      }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <blockquote
+          key={current.id}
+          className="animate-quote-enter mt-6 space-y-5"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <p className="text-xl leading-snug tracking-tight text-pretty md:text-2xl">
+            &ldquo;{current.quote}&rdquo;
+          </p>
+          <footer className="flex flex-col gap-0.5 text-sm">
+            <span className="font-medium text-[var(--fg)]">
+              {current.author}
+            </span>
+            <span className="text-[var(--muted)]">
+              {current.role}, {current.company}
+            </span>
+          </footer>
+        </blockquote>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-5">
+        <Link
+          href="/contact"
+          className="group inline-flex h-12 items-center gap-2 rounded-full bg-[var(--pill-bg)] px-6 text-sm text-[var(--pill-fg)] transition-opacity duration-150 hover:opacity-85"
+        >
+          {portfolioData.cta.buttonLabel}
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </Link>
+        <Link
+          href="/work"
+          className="inline-flex items-center gap-1.5 text-sm underline-offset-4 hover:underline"
+        >
+          View selected work
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </Link>
+      </div>
+    </div>
+  );
+
+  if (compact) {
+    return <div className="mx-auto w-full max-w-7xl">{content}</div>;
+  }
 
   return (
     <section className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 sm:py-32">
-      <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16 items-start">
-        {/* Left Column */}
-        <div className="lg:col-span-5 space-y-8">
-          <h2 className="text-[2rem] font-medium tracking-[-0.035em] leading-[1.08] sm:text-[3.25rem]">
-            {testimonials.heading}
-          </h2>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--pill-bg)] px-6 py-3 text-sm font-medium text-[var(--pill-fg)] transition-opacity hover:opacity-85"
-            >
-              <span>{portfolioData.cta.buttonLabel}</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="flex flex-wrap gap-6 pt-2 text-sm">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-1 text-[var(--fg)] underline decoration-[var(--border)] underline-offset-4 transition-opacity hover:opacity-70"
-            >
-              <span>View selected work</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-1 text-[var(--muted)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--fg)]"
-            >
-              <span>About my approach</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Right Column: Tabbed Quotes with animated progress bar */}
-        <div className="lg:col-span-7 space-y-10">
-          <div className="relative border-b border-[var(--border)]">
-            <div className="flex flex-wrap gap-6 pb-4">
-              {testimonials.items.map((item, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleTabClick(idx)}
-                    className={`relative pb-2 text-sm font-medium transition-colors cursor-pointer ${
-                      isActive
-                        ? "text-[var(--fg)]"
-                        : "text-[var(--muted)] hover:text-[var(--fg)]"
-                    }`}
-                  >
-                    {item.label}
-                    {/* Animated progress underline */}
-                    {isActive && (
-                      <span
-                        className="absolute left-0 -bottom-[1px] h-[2px] bg-[var(--fg)] transition-none"
-                        style={{ width: `${progress * 100}%` }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <blockquote className="space-y-6">
-            <p className="text-xl font-normal tracking-[-0.02em] leading-[1.35] sm:text-2xl md:text-[1.75rem]">
-              &ldquo;{current.quote}&rdquo;
-            </p>
-            <footer className="text-sm text-[var(--muted)]">
-              <span className="font-medium text-[var(--fg)]">
-                {current.author}
-              </span>{" "}
-              · {current.role}, {current.company}
-            </footer>
-          </blockquote>
-        </div>
-      </div>
+      {content}
     </section>
   );
 }

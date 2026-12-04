@@ -63,7 +63,7 @@ export const portfolioData = {
 
   hero: {
     eyebrow: "Design Engineer",
-    headline: "Thousands of digital products launch. Very few are memorable.",
+    headline: "Digital products everywhere. Remarkable ones are rare.",
     scrollPrompt: "Scroll to explore",
     blurStatement:
       "I design and engineer brands, web platforms, and interactive products built to stand apart—and endure.",

@@ -5,6 +5,7 @@ export function CapabilitiesMarquee() {
 
   return (
     <section
+      id="capabilities"
       aria-label="Core capabilities and stack"
       className="border-y border-[var(--border)] py-10 sm:py-12"
     >
@@ -14,30 +15,24 @@ export function CapabilitiesMarquee() {
         </p>
       </div>
 
-      <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-        <div className="animate-marquee">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex shrink-0 items-center pr-6">
-              {items.map((item, idx) => (
+      <div className="overflow-hidden">
+        <div className="animate-marquee flex w-max items-center">
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              aria-hidden={copy === 1}
+              className="flex shrink-0 items-center"
+            >
+              {items.map((item) => (
                 <span
-                  key={`${dup}-${item}`}
-                  className="flex items-center whitespace-nowrap"
+                  key={`${copy}-${item}`}
+                  className="flex items-center whitespace-nowrap text-lg font-medium tracking-tight text-[var(--fg)]/75 sm:text-xl"
                 >
-                  <span className="text-lg sm:text-xl font-medium tracking-tight text-[var(--fg)]/75">
-                    {item}
-                  </span>
-                  {idx < items.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="mx-6 sm:mx-8 h-1 w-1 rounded-full bg-[var(--muted)]/50 shrink-0"
-                    />
-                  )}
-                  {idx === items.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="mx-6 sm:mx-8 h-1 w-1 rounded-full bg-[var(--muted)]/50 shrink-0"
-                    />
-                  )}
+                  {item}
+                  <span
+                    aria-hidden="true"
+                    className="mx-6 h-1 w-1 shrink-0 rounded-full bg-[var(--muted)]/50 sm:mx-8"
+                  />
                 </span>
               ))}
             </div>

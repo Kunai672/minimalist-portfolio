@@ -3,9 +3,14 @@ import type { Project } from "@/data/portfolio";
 interface ProjectArtworkProps {
   project: Project;
   className?: string;
+  showLabels?: boolean;
 }
 
-export function ProjectArtwork({ project, className = "" }: ProjectArtworkProps) {
+export function ProjectArtwork({
+  project,
+  className = "",
+  showLabels = true,
+}: ProjectArtworkProps) {
   const { accentBg, accentFg, pattern, title, category, year } = project;
 
   return (
@@ -87,18 +92,19 @@ export function ProjectArtwork({ project, className = "" }: ProjectArtworkProps)
         )}
       </svg>
 
-      {/* Editorial overlay labels */}
-      <div className="relative z-10 flex h-full flex-col justify-between p-5">
-        <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] opacity-70">
-          <span>{category}</span>
-          <span className="tabular-nums">{year}</span>
+      {showLabels && (
+        <div className="relative z-10 flex h-full flex-col justify-between p-5">
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] opacity-70">
+            <span>{category}</span>
+            <span className="tabular-nums">{year}</span>
+          </div>
+          <div>
+            <p className="text-lg font-medium tracking-tight leading-snug">
+              {title}
+            </p>
+          </div>
         </div>
-        <div>
-          <p className="text-lg font-medium tracking-tight leading-snug">
-            {title}
-          </p>
-        </div>
-      </div>
+      )}
     </div>
   );
 }
