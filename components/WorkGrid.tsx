@@ -2,84 +2,94 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/portfolio";
-import { ProjectArtwork } from "./ProjectArtwork";
+import { Reveal } from "./Reveal";
+import { ProjectTile } from "./ProjectCard";
+
+const ease = "ease-[cubic-bezier(0.23,1,0.32,1)]";
 
 export function WorkGrid({ projects }: { projects: Project[] }) {
-  const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
-  const [selected, setSelected] = useState("All");
-
-  const filtered =
-    selected === "All"
-      ? projects
-      : projects.filter((p) => p.category === selected);
+  const kinds = ["All", ...Array.from(new Set(projects.map((p) => p.kind)))];
+  const [kind, setKind] = useState("All");
+  const [view, setView] = useState<"grid" | "list">("grid");
+  const list = kind === "All" ? projects : projects.filter((p) => p.kind === kind);
 
   return (
-    <div className="space-y-12">
-      {/* Category Filter Pills */}
-      <div className="flex flex-wrap gap-2">
-        {categories.map((cat) => {
-          const active = cat === selected;
-          return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div role="group" aria-label="Filters" className="flex flex-wrap gap-2">
+          {kinds.map((k) => (
             <button
-              key={cat}
+              key={k}
               type="button"
-              onClick={() => setSelected(cat)}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                active
-                  ? "bg-[var(--pill-bg)] text-[var(--pill-fg)]"
-                  : "border border-[var(--border)] text-[var(--muted)] hover:text-[var(--fg)]"
+              aria-pressed={k === kind}
+              onClick={() => setKind(k)}
+              className={`h-10 cursor-pointer rounded-full px-5 text-sm transition-colors duration-200 ${ease} ${
+                k === kind
+                  ? "bg-foreground text-background"
+                  : "bg-surface text-foreground hover:bg-border"
               }`}
             >
-              {cat}
+              {k}
             </button>
-          );
-        })}
+          ))}
+        </div>
+        <div
+          role="group"
+          aria-label="Grid / List"
+          className="bg-surface relative grid h-10 grid-cols-2 rounded-full p-1"
+        >
+          <span
+            aria-hidden="true"
+            className={`bg-foreground absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full transition-transform duration-300 ${ease}`}
+            style={{ transform: view === "grid" ? "none" : "translateX(100%)" }}
+          />
+          {(["grid", "list"] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={view === v}
+              onClick={() => setView(v)}
+              className={`relative z-10 cursor-pointer rounded-full px-5 text-sm capitalize transition-colors delay-100 duration-200 ${
+                view === v ? "text-background" : "text-foreground"
+              }`}
+            >
+              {v}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* 2-Column Editorial Grid */}
-      <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
-        {filtered.map((project) => (
-          <Link
-            key={project.slug}
-            href={`/work/${project.slug}`}
-            className="group block space-y-5"
-          >
-            <div className="aspect-[16/11] w-full overflow-hidden rounded-[10px] border border-[var(--border)]">
-              <ProjectArtwork
-                project={project}
-                className="h-full w-full transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xl font-medium tracking-tight sm:text-2xl">
-                  {project.title}
-                </h2>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--muted)] transition-colors group-hover:text-[var(--fg)]">
-                  <span>Case study</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+      {view === "grid" ? (
+        <div className="mt-12 grid grid-cols-1 gap-x-5 gap-y-12 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
+          {list.map((project, i) => (
+            <Reveal key={project.slug} delay={(i % 3) * 80}>
+              <ProjectTile project={project} />
+            </Reveal>
+          ))}
+        </div>
+      ) : (
+        <ul className="border-border mt-12 border-t md:mt-16">
+          {list.map((project) => (
+            <li key={project.slug} className="border-border border-b">
+              <Link
+                href={`/work/${project.slug}`}
+                className="group grid grid-cols-1 gap-2 py-8 md:grid-cols-12 md:items-baseline md:gap-8"
+              >
+                <span className="text-foreground-soft text-[14px] md:col-span-2">
+                  {project.year}
                 </span>
-              </div>
-              <p className="text-sm leading-relaxed text-[var(--muted)]">
-                {project.summary}
-              </p>
-              <div className="flex flex-wrap gap-2 pt-1">
-                {project.stack.slice(0, 4).map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-[var(--border)] px-2.5 py-0.5 text-[11px] text-[var(--muted)]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Link>
-        ))}
-      </div>
+                <h2 className="text-foreground group-hover:text-foreground-muted text-2xl tracking-tight transition-colors md:col-span-5 md:text-3xl">
+                  {project.client}
+                </h2>
+                <span className="text-foreground-muted text-[15px] md:col-span-5">
+                  {project.category}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

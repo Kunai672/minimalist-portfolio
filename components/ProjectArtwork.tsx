@@ -4,12 +4,14 @@ interface ProjectArtworkProps {
   project: Project;
   className?: string;
   showLabels?: boolean;
+  large?: boolean;
 }
 
 export function ProjectArtwork({
   project,
   className = "",
   showLabels = true,
+  large = false,
 }: ProjectArtworkProps) {
   const { accentBg, accentFg, pattern, title, category, year } = project;
 
@@ -91,6 +93,48 @@ export function ProjectArtwork({
           </>
         )}
       </svg>
+
+      {!showLabels && (
+        <svg
+          viewBox="0 0 300 200"
+          fill="currentColor"
+          className="absolute inset-0 h-full w-full"
+          preserveAspectRatio={large ? "xMidYMid meet" : "xMidYMid slice"}
+          aria-hidden="true"
+        >
+          {large && (
+            <rect x="6" y="6" width="288" height="188" rx="8" opacity="0.08" />
+          )}
+          <rect x="18" y="16" width="34" height="6" rx="3" opacity="0.9" />
+          <rect x="188" y="17" width="20" height="4" rx="2" opacity="0.4" />
+          <rect x="216" y="17" width="20" height="4" rx="2" opacity="0.4" />
+          <rect x="244" y="14" width="38" height="10" rx="5" opacity="0.9" />
+          {large ? (
+            <text
+              x="18"
+              y="84"
+              fontSize="17"
+              fontWeight="600"
+              letterSpacing="-0.6"
+              style={{ fontFamily: "var(--font-manrope), sans-serif" }}
+            >
+              {title}
+            </text>
+          ) : (
+            <>
+              <rect x="18" y="64" width="150" height="14" rx="3" opacity="0.9" />
+              <rect x="18" y="86" width="110" height="14" rx="3" opacity="0.9" />
+            </>
+          )}
+          <rect x="18" y="112" width="130" height="4" rx="2" opacity="0.4" />
+          <rect x="18" y="122" width="96" height="4" rx="2" opacity="0.4" />
+          <rect x="18" y="140" width="46" height="14" rx="7" opacity="0.9" />
+          <rect x="196" y="56" width="86" height="104" rx="6" opacity="0.14" />
+          <rect x="204" y="64" width="70" height="40" rx="4" opacity="0.2" />
+          <rect x="204" y="112" width="48" height="5" rx="2.5" opacity="0.35" />
+          <rect x="204" y="123" width="62" height="5" rx="2.5" opacity="0.2" />
+        </svg>
+      )}
 
       {showLabels && (
         <div className="relative z-10 flex h-full flex-col justify-between p-5">

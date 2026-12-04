@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { ProjectArtwork } from "./ProjectArtwork";
 import { TestimonialsSection } from "./TestimonialsSection";
@@ -24,7 +23,12 @@ export function HomeIntroStage() {
   const activeTestimonialRef = useRef(false);
   const [testimonialActive, setTestimonialActive] = useState(false);
   const statementWords = hero.blurStatement.split(" ");
-  const orbitProjects = [...projects, ...projects];
+  const orbitCount = 28;
+  const orbitProjects = Array.from(
+    { length: orbitCount },
+    (_, index) => projects[index % projects.length]
+  );
+  const orbitRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -38,10 +42,18 @@ export function HomeIntroStage() {
     const slots = Array.from(
       stage.querySelectorAll<HTMLElement>("[data-word-slot]")
     );
-    const orbitCards = Array.from(
-      stage.querySelectorAll<HTMLElement>("[data-orbit-card]")
-    );
     let frame = 0;
+    let orbitFrame = 0;
+    let orbitScale = 1;
+    const startedAt = performance.now();
+    const spinOrbit = (now: number) => {
+      if (orbitRef.current) {
+        const angle = ((now - startedAt) / 1000) * 1.6;
+        orbitRef.current.style.transform = `rotate(${angle}deg) scale(${orbitScale})`;
+      }
+      orbitFrame = requestAnimationFrame(spinOrbit);
+    };
+    orbitFrame = requestAnimationFrame(spinOrbit);
 
     const showLayer = (
       element: HTMLElement | null,
@@ -67,11 +79,7 @@ export function HomeIntroStage() {
 
       const heroFade = between(progress, 0.3, 0.6);
       const orbitOpacity = 1 - between(progress, 0.3, 0.7);
-      const orbitScale = 1 + 1.6 * between(progress, 0.35, 1.05);
-      const isCompact = window.innerWidth < 1025;
-      const orbitPath = isCompact
-        ? `ellipse(${86 * orbitScale}% ${38 * orbitScale}% at 50% 100%)`
-        : `ellipse(${50 * orbitScale}% ${44 * orbitScale}% at 50% 100%)`;
+      orbitScale = 1 + 1.6 * between(progress, 0.35, 1.05);
       showLayer(heroRef.current, 1 - heroFade, -30 * heroFade);
       showLayer(
         statementRef.current,
@@ -87,12 +95,9 @@ export function HomeIntroStage() {
         orbitOpacity,
         18 * (1 - orbitOpacity)
       );
-      orbitCards.forEach((card) => {
-        card.style.setProperty("offset-path", orbitPath);
-      });
       showLayer(
         testimonialsRef.current,
-        between(progress, 4.55, 4.78) * (1 - between(progress, 4.9, 5))
+        between(progress, 4.55, 4.78)
       );
 
       words.forEach((word, index) => {
@@ -113,7 +118,7 @@ export function HomeIntroStage() {
         slot.setAttribute("aria-hidden", String(opacity <= 0.05));
       });
 
-      const shouldActivateTestimonials = progress >= 4.55 && progress < 5;
+      const shouldActivateTestimonials = progress >= 4.55;
       if (shouldActivateTestimonials !== activeTestimonialRef.current) {
         activeTestimonialRef.current = shouldActivateTestimonials;
         setTestimonialActive(shouldActivateTestimonials);
@@ -129,134 +134,135 @@ export function HomeIntroStage() {
     window.addEventListener("resize", requestUpdate);
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(orbitFrame);
       window.removeEventListener("scroll", requestUpdate);
       window.removeEventListener("resize", requestUpdate);
     };
   }, [hero.rollingWords.length, statementWords.length]);
 
   return (
-    <>
-      <section
-        ref={stageRef}
-        aria-label="Introduction"
-        className="scroll-driven-stage relative h-[calc(250vh-3.5rem)]"
+    <section
+      ref={stageRef}
+      aria-label="Introduction"
+      className="relative h-[calc(250vh-3.5rem)]"
+    >
+      <a
+        href="#apres-hero"
+        className="focus:bg-foreground focus:text-background sr-only focus:not-sr-only focus:absolute focus:top-24 focus:left-1/2 focus:z-50 focus:-translate-x-1/2 focus:rounded-full focus:px-4 focus:py-2 focus:text-sm"
       >
-        <a
-          href="#capabilities"
-          className="focus:bg-[var(--fg)] focus:text-[var(--bg)] sr-only focus:not-sr-only focus:absolute focus:left-1/2 focus:top-20 focus:z-50 focus:-translate-x-1/2 focus:rounded-full focus:px-4 focus:py-2 focus:text-sm"
-        >
-          Skip intro
-        </a>
-        <div className="sticky top-14 h-[calc(100vh-3.5rem)] overflow-hidden">
-          <div className="relative h-full">
-            <div
-              ref={projectsRef}
-              className="pointer-events-none absolute inset-0"
-              aria-hidden="false"
-            >
-              <div className="hero-orbit absolute inset-0">
-                {orbitProjects.map((project, index) => {
-                  const isDuplicate = index >= projects.length;
-
-                  return (
+        Skip intro
+      </a>
+      <div className="sticky top-0 h-screen">
+        <div className="bg-background absolute inset-0 overflow-hidden">
+          <div
+            ref={projectsRef}
+            className="absolute inset-0 [--card-w:8rem] [--radius:40rem] md:[--card-w:13rem] md:[--radius:70rem]"
+          >
+            <div className="absolute top-[63%] left-1/2 -translate-x-1/2 md:top-[48%]">
+              <div
+                ref={orbitRef}
+                className="grid [transform-origin:50%_var(--radius)]"
+              >
+                {orbitProjects.map((project, index) => (
+                  <div
+                    key={`${project.slug}-${index}`}
+                    className="pointer-events-none [grid-area:1/1] [transform-origin:50%_var(--radius)]"
+                    style={{
+                      transform: `rotate(${(360 / orbitCount) * index}deg)`,
+                    }}
+                  >
                     <Link
-                      key={`${project.slug}-${index}`}
                       href={`/work/${project.slug}`}
-                      aria-label={`View ${project.client} project`}
-                      aria-hidden={isDuplicate}
-                      tabIndex={isDuplicate ? -1 : 0}
-                      data-orbit-card
-                      className="hero-orbit-card group absolute left-0 top-0 block w-[clamp(5rem,14.45vw,13rem)] transition-transform duration-150 ease-out active:scale-[0.97]"
-                      style={{
-                        animationDelay: `${(-90 * index) / orbitProjects.length}s`,
-                      }}
+                      aria-label={project.client}
+                      aria-hidden={index >= projects.length}
+                      tabIndex={index >= projects.length ? -1 : 0}
+                      className="group pointer-events-auto block w-[var(--card-w)] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]"
                     >
-                      <div className="relative aspect-[3/2] overflow-hidden rounded-[10px] shadow-[0_6px_20px_rgba(27,27,28,0.12)]">
+                      <div className="relative overflow-hidden rounded-[10px] shadow-[0_6px_20px_rgba(27,27,28,0.08)]">
                         <ProjectArtwork
                           project={project}
                           showLabels={false}
-                          className="h-full w-full"
+                          className="aspect-[3/2] w-full"
                         />
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-0 flex items-center justify-center bg-black/40 px-3 text-center text-sm text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
-                        >
-                          {project.client}
-                        </span>
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/40 text-white opacity-0 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:opacity-100 group-focus-visible:opacity-100">
+                          <span className="block text-center text-[14px] leading-tight">
+                            {project.client}
+                          </span>
+                        </div>
                       </div>
                     </Link>
-                  );
-                })}
+                  </div>
+                ))}
               </div>
             </div>
+          </div>
 
-            <div
-              ref={heroRef}
-              className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-5"
-              aria-hidden="false"
-            >
-              <div className="-translate-y-[9vh] w-full max-w-[1200px] min-w-0 text-center md:-translate-y-[19vh]">
-                <p className="animate-hero-rise mb-5 text-lg text-[var(--muted)] md:text-xl">
+          <div
+            ref={heroRef}
+            className="pointer-events-none absolute inset-0 flex items-center justify-center px-6"
+          >
+            <div className="-translate-y-[9vh] md:-translate-y-[21vh]">
+              <div className="max-w-sm text-center sm:max-w-5xl">
+                <p className="animate-hero-rise text-foreground-soft mb-5 text-lg motion-reduce:animate-none md:text-xl">
                   {hero.eyebrow}
                 </p>
-                <h1 className="w-full font-display text-[clamp(1.625rem,7vw,2.125rem)] leading-[1.05] tracking-[-0.045em] sm:text-5xl md:text-[clamp(2.4rem,4.5vw,4.5rem)]">
+                <p className="text-foreground font-display text-[34px] leading-[1.05] tracking-tight sm:text-5xl md:text-[clamp(40px,min(7vh,4.4vw),88px)]">
                   {hero.headline
                     .split(/(?<=[.!?])\s+/)
                     .map((line, index) => (
                       <span
                         key={line}
-                        className="animate-hero-rise block text-balance"
+                        className="animate-hero-rise block text-balance motion-reduce:animate-none"
                         style={{ animationDelay: `${50 * (index + 1)}ms` }}
                       >
                         {line}
                       </span>
                     ))}
-                </h1>
+                </p>
                 <p
-                  className="animate-hero-rise mt-10 text-sm text-[var(--muted)]"
-                  style={{ animationDelay: "180ms" }}
+                  className="animate-hero-rise text-foreground-soft mt-10 text-[16px] motion-reduce:animate-none"
+                  style={{ animationDelay: "150ms" }}
                 >
                   {hero.scrollPrompt}
                 </p>
               </div>
             </div>
+          </div>
 
-            <div
-              ref={statementRef}
-              className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6 opacity-0"
-              aria-hidden="true"
-            >
-              <p className="max-w-5xl text-center text-2xl font-medium leading-[1.2] tracking-[-0.035em] sm:text-4xl md:text-5xl">
-                {statementWords.map((word, index) => (
-                  <span
-                    key={`${word}-${index}`}
-                    data-scroll-word
-                    className="mr-[0.25em] inline-block"
-                    style={{ opacity: 0.12, filter: "blur(6px)" }}
-                  >
-                    {word}
-                  </span>
-                ))}
-              </p>
-            </div>
+          <div
+            ref={statementRef}
+            className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 opacity-0"
+          >
+            <h1 className="text-foreground w-full max-w-[1200px] text-center text-2xl leading-[1.2] tracking-tight md:text-4xl">
+              {statementWords.map((word, index) => (
+                <span
+                  key={`${word}-${index}`}
+                  data-scroll-word
+                  className="mr-[0.25em] inline-block"
+                  style={{ opacity: 0.12, filter: "blur(6px)" }}
+                >
+                  {word}
+                </span>
+              ))}
+            </h1>
+          </div>
 
-            <div
-              ref={craftRef}
-              className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center opacity-0"
-              aria-hidden="true"
-            >
-              <p className="mb-4 text-xl leading-snug tracking-tight text-[var(--muted)] md:text-2xl">
+          <div
+            ref={craftRef}
+            className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 opacity-0"
+          >
+            <div className="w-full max-w-[1200px] text-center">
+              <p className="text-foreground text-xl leading-snug tracking-tight md:text-2xl">
                 {hero.rollingPrefix}
               </p>
-              <div className="relative h-14 w-full max-w-5xl overflow-hidden text-4xl font-medium tracking-[-0.04em] sm:h-16 sm:text-5xl md:h-20 md:text-6xl">
+              <div className="text-foreground font-display relative mt-6 h-[1.2em] overflow-hidden text-4xl tracking-tight md:text-5xl">
                 {hero.rollingWords.map((word, index) => (
                   <span
                     key={word}
                     data-word-slot
-                    aria-hidden={index !== 0}
                     className="absolute inset-x-0 top-0 leading-[1.2]"
                     style={{
-                      transform: index === 0 ? "translateY(0)" : "translateY(110%)",
+                      transform: index === 0 ? undefined : "translateY(110%)",
                       opacity: index === 0 ? 1 : 0,
                     }}
                   >
@@ -265,55 +271,16 @@ export function HomeIntroStage() {
                 ))}
               </div>
             </div>
+          </div>
 
-            <div
-              ref={testimonialsRef}
-              className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-5 opacity-0"
-              aria-hidden="true"
-            >
-              <TestimonialsSection compact active={testimonialActive} />
-            </div>
+          <div
+            ref={testimonialsRef}
+            className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 opacity-0"
+          >
+            <TestimonialsSection active={testimonialActive} />
           </div>
         </div>
-      </section>
-
-      <section className="static-stage mx-auto max-w-[1440px] space-y-16 px-5 py-20 sm:px-8">
-        <div className="max-w-5xl">
-          <p className="mb-5 text-lg text-[var(--muted)]">{hero.eyebrow}</p>
-          <h1 className="font-display text-[clamp(2.5rem,8vw,6.5rem)] leading-[0.98] tracking-[-0.06em]">
-            {hero.headline}
-          </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
-            {hero.blurStatement}
-          </p>
-          <p className="mt-6 text-lg font-medium">
-            {hero.rollingPrefix} {hero.rollingWords.join(" · ")}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.slice(0, 3).map((project) => (
-            <Link
-              key={project.slug}
-              href={`/work/${project.slug}`}
-              className="group block"
-            >
-              <div className="overflow-hidden rounded-[10px]">
-                <ProjectArtwork
-                  project={project}
-                  className="aspect-[3/2] w-full"
-                />
-              </div>
-              <p className="mt-4 flex items-center justify-between text-sm font-medium">
-                {project.title}
-                <ArrowUpRight className="h-4 w-4" />
-              </p>
-            </Link>
-          ))}
-        </div>
-
-        <TestimonialsSection active={false} />
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

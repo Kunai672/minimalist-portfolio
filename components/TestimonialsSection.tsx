@@ -1,149 +1,108 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { FocusEvent } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { Arrow } from "./Arrow";
 
-export function TestimonialsSection({
-  compact = false,
-  active = true,
-}: {
-  compact?: boolean;
-  active?: boolean;
-}) {
-  const { testimonials } = portfolioData;
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [pointerOver, setPointerOver] = useState(false);
-  const [focusWithin, setFocusWithin] = useState(false);
-  const paused = pointerOver || focusWithin;
+const ease = "ease-[cubic-bezier(0.23,1,0.32,1)]";
+
+export function TestimonialsSection({ active = true }: { active?: boolean }) {
+  const { testimonials, cta } = portfolioData;
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const count = testimonials.items.length;
 
   useEffect(() => {
-    if (
-      !active ||
-      paused ||
-      testimonials.items.length < 2 ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
+    if (!active || paused) return;
+    const t = window.setTimeout(() => setIndex((i) => (i + 1) % count), 7000);
+    return () => window.clearTimeout(t);
+  }, [active, paused, index, count]);
 
-    const timeout = window.setTimeout(() => {
-      setActiveIndex((current) => (current + 1) % testimonials.items.length);
-    }, 7000);
-    return () => window.clearTimeout(timeout);
-  }, [active, activeIndex, paused, testimonials.items.length]);
+  const current = testimonials.items[index];
 
-  if (!testimonials.enabled || testimonials.items.length === 0) {
-    return null;
-  }
-
-  const current = testimonials.items[activeIndex];
-  const interactionProps = {
-    onPointerEnter: () => setPointerOver(true),
-    onPointerLeave: () => setPointerOver(false),
-    onFocusCapture: () => setFocusWithin(true),
-    onBlurCapture: (event: FocusEvent<HTMLElement>) => {
-      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-        setFocusWithin(false);
-      }
-    },
-  };
-
-  const content = (
+  return (
     <div
-      className={`grid grid-cols-1 items-start gap-8 text-left md:grid-cols-12 ${
-        compact
-          ? "w-full max-w-7xl md:gap-x-12"
-          : "lg:gap-x-16"
-      }`}
-      {...interactionProps}
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 text-left md:grid-cols-12 md:gap-x-12 md:gap-y-10"
     >
-      <p className="font-display text-3xl leading-snug tracking-tight text-balance md:col-span-5 md:text-4xl">
+      <p className="text-foreground font-display text-3xl leading-snug tracking-tight text-balance md:col-span-5 md:row-start-1 md:text-4xl">
         {testimonials.heading}
       </p>
-
-      <div className="md:col-span-7 md:pt-2">
-        <div className="relative border-b border-[var(--border)]">
-          <div className="flex flex-wrap gap-6 pb-4">
-            {testimonials.items.map((item, index) => {
-              const selected = index === activeIndex;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => setActiveIndex(index)}
-                  className={`relative cursor-pointer pb-2 text-sm font-medium ${
-                    selected
-                      ? "text-[var(--fg)]"
-                      : "text-[var(--muted)] hover:text-[var(--fg)]"
+      <div className="md:col-span-7 md:col-start-6 md:row-span-2 md:row-start-1 md:pt-3">
+        <div className="flex flex-wrap items-end gap-x-8 gap-y-5">
+          {testimonials.items.map((item, i) => {
+            const on = i === index;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-label={`Show testimonial ${i + 1} - ${item.company}`}
+                onClick={() => setIndex(i)}
+                className="group flex cursor-pointer flex-col items-start gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+              >
+                <span
+                  className={`text-foreground flex h-7 items-center text-[15px] font-semibold tracking-[-0.03em] transition-opacity duration-200 ${ease} md:h-8 ${
+                    on ? "opacity-100" : "opacity-30 group-hover:opacity-60"
                   }`}
                 >
                   {item.label}
-                  {selected && active && (
+                </span>
+                <span className="bg-foreground/10 relative block h-px w-full overflow-hidden">
+                  {on && (
                     <span
-                      aria-hidden="true"
-                      key={item.id}
-                      className="testimonial-progress absolute -bottom-px left-0 h-0.5 w-full bg-[var(--fg)]"
+                      key={`${item.id}-${active}`}
+                      className="bg-foreground absolute inset-0 origin-left"
                       style={{
+                        transform: "scaleX(0)",
+                        animation: active
+                          ? "progress-line 7s linear forwards"
+                          : "none",
                         animationPlayState: paused ? "paused" : "running",
                       }}
                     />
                   )}
-                </button>
-              );
-            })}
-          </div>
+                </span>
+              </button>
+            );
+          })}
         </div>
-
-        <blockquote
-          key={current.id}
-          className="animate-quote-enter mt-6 space-y-5"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          <p className="text-xl leading-snug tracking-tight text-pretty md:text-2xl">
-            &ldquo;{current.quote}&rdquo;
-          </p>
-          <footer className="flex flex-col gap-0.5 text-sm">
-            <span className="font-medium text-[var(--fg)]">
-              {current.author}
+        <figure key={current.id} className="mt-10 grid md:mt-12">
+          <blockquote className="text-foreground animate-hero-rise text-xl leading-snug tracking-tight text-pretty md:text-2xl">
+            « {current.quote} »
+          </blockquote>
+          <figcaption className="animate-hero-rise mt-6 flex flex-col gap-0.5">
+            <span className="text-foreground text-[14px]">{current.author}</span>
+            <span className="text-foreground-muted text-[14px]">
+              {current.company}
             </span>
-            <span className="text-[var(--muted)]">
-              {current.role}, {current.company}
-            </span>
-          </footer>
-        </blockquote>
+          </figcaption>
+        </figure>
       </div>
-
-      <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-5">
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-5 md:row-start-2 md:self-start">
         <Link
           href="/contact"
-          className="group inline-flex h-12 items-center gap-2 rounded-full bg-[var(--pill-bg)] px-6 text-sm text-[var(--pill-fg)] transition-opacity duration-150 hover:opacity-85"
+          className={`group bg-foreground text-background inline-flex h-12 items-center gap-2 rounded-full px-6 text-[14px] transition-[transform,opacity] duration-150 ${ease} hover:opacity-85 active:scale-[0.97]`}
         >
-          {portfolioData.cta.buttonLabel}
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          {cta.buttonLabel}
+          <Arrow />
         </Link>
         <Link
           href="/work"
-          className="inline-flex items-center gap-1.5 text-sm underline-offset-4 hover:underline"
+          className="group text-foreground inline-flex items-center gap-1.5 text-[16px] underline-offset-4 hover:underline"
         >
           View selected work
-          <ArrowUpRight className="h-3.5 w-3.5" />
+          <Arrow />
+        </Link>
+        <Link
+          href="/testimonials"
+          className="group text-foreground inline-flex items-center gap-1.5 text-[16px] underline-offset-4 hover:underline"
+        >
+          All testimonials
+          <Arrow />
         </Link>
       </div>
     </div>
-  );
-
-  if (compact) {
-    return <div className="mx-auto w-full max-w-7xl">{content}</div>;
-  }
-
-  return (
-    <section className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 sm:py-32">
-      {content}
-    </section>
   );
 }

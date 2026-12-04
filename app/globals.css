@@ -3,57 +3,64 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #ffffff;
-  --surface: #f5f5f4;
-  --fg: #1b1b1c;
-  --muted: rgba(0, 0, 0, 0.62);
-  --border: rgba(0, 0, 0, 0.1);
-  --pill-bg: #1b1b1c;
-  --pill-fg: #ffffff;
-  --menu-bg: #1b1b1c;
-  --menu-fg: #f5f5f5;
-  --menu-muted: #9ca3af;
+  --c-background: #fff;
+  --c-foreground: #1b1b1c;
+  --c-foreground-muted: #0000009e;
+  --c-foreground-soft: #0000008a;
+  --c-border: #0000001a;
+  --c-surface: #f5f5f4;
 }
 
 .dark {
-  --bg: #1b1b1c;
-  --surface: #232324;
-  --fg: #f5f5f4;
-  --muted: rgba(255, 255, 255, 0.62);
-  --border: rgba(255, 255, 255, 0.1);
-  --pill-bg: #f5f5f5;
-  --pill-fg: #1b1b1c;
-  --menu-bg: #232324;
-  --menu-fg: #f5f5f4;
-  --menu-muted: rgba(255, 255, 255, 0.62);
+  --c-background: #1b1b1c;
+  --c-foreground: #fff;
+  --c-foreground-muted: #ffffffa6;
+  --c-foreground-soft: #ffffff85;
+  --c-border: #ffffff1a;
+  --c-surface: #232324;
+}
+
+:root,
+.dark {
+  --bg: var(--c-background);
+  --fg: var(--c-foreground);
+  --muted: var(--c-foreground-muted);
+  --border: var(--c-border);
+  --surface: var(--c-surface);
+  --pill-bg: var(--c-foreground);
+  --pill-fg: var(--c-background);
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-}
-
-html {
-  background-color: var(--bg);
-  color: var(--fg);
-}
-
-body {
-  background-color: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
-  overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --color-background: var(--c-background);
+  --color-foreground: var(--c-foreground);
+  --color-foreground-muted: var(--c-foreground-muted);
+  --color-foreground-soft: var(--c-foreground-soft);
+  --color-border: var(--c-border);
+  --color-surface: var(--c-surface);
+  --font-sans: var(--font-manrope), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-manrope), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-xs: 13px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 19px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 36px;
+  --text-4xl: 56px;
+  --text-5xl: 84px;
+  --text-4xl--line-height: 1.1;
+  --text-5xl--line-height: 1;
+  --leading-tight: 1.08;
+  --leading-snug: 1.2;
+  --leading-relaxed: 1.6;
+  --tracking-caption: 0.025em;
+  --animate-hero-rise: hero-rise 0.45s cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-marquee: marquee 60s linear infinite;
 }
 
 @keyframes hero-rise {
-  from {
+  0% {
     opacity: 0;
     transform: translateY(8px);
   }
@@ -63,94 +70,37 @@ body {
   }
 }
 
-@keyframes orbit-path {
-  to {
-    offset-distance: 100%;
-  }
-}
-
 @keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
   to {
     transform: translateX(-50%);
   }
 }
 
-@keyframes quote-enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+html {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  background-color: var(--c-background);
+  color: var(--c-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
 }
 
-.animate-hero-rise {
-  animation: hero-rise 450ms cubic-bezier(0.23, 1, 0.32, 1) both;
+body {
+  background: var(--c-background);
+  color: var(--c-foreground);
+  overflow-x: clip;
 }
 
-.hero-orbit {
-  pointer-events: none;
-}
-
-.hero-orbit-card {
-  offset-path: ellipse(50% 44% at 50% 100%);
-  offset-anchor: 50% 50%;
-  offset-rotate: auto;
-  animation: orbit-path 90s linear infinite;
-  pointer-events: auto;
-}
-
-.hero-orbit:hover .hero-orbit-card,
-.hero-orbit:focus-within .hero-orbit-card {
-  animation-play-state: paused;
-}
-
-.animate-marquee {
-  animation: marquee 60s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-.animate-quote-enter {
-  animation: quote-enter 400ms cubic-bezier(0.23, 1, 0.32, 1) both;
-}
-
-.testimonial-progress {
-  animation: testimonial-progress 7s linear forwards;
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-@keyframes testimonial-progress {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.scroll-driven-stage {
-  display: block;
-}
-
-.static-stage {
-  display: none;
+::selection {
+  background: var(--c-foreground);
+  color: var(--c-background);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-driven-stage {
-    display: none;
-  }
-  .static-stage {
-    display: block;
-  }
-  .hero-orbit-card,
-  .animate-marquee,
-  .testimonial-progress {
-    animation: none;
-  }
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -159,14 +109,8 @@ body {
   }
 }
 
-@media (max-width: 1024px) {
-  .hero-orbit-card {
-    offset-path: ellipse(86% 38% at 50% 100%);
+@keyframes progress-line {
+  to {
+    transform: scaleX(1);
   }
-}
-
-/* Selection highlight */
-::selection {
-  background-color: var(--fg);
-  color: var(--bg);
 }

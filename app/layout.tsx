@@ -25,13 +25,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--fg)]">
+      <body className="flex min-h-full flex-col">
         <ThemeProvider>
           <SmoothScrollProvider>
             <Header />
-            <main className="flex-1 pt-14">{children}</main>
+            <main className="flex-1">{children}</main>
             <Footer />
           </SmoothScrollProvider>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-[100] opacity-[0.05] mix-blend-overlay"
+            style={{
+              backgroundImage:
+                "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")",
+              backgroundSize: "240px 240px",
+            }}
+          />
         </ThemeProvider>
       </body>
     </html>
