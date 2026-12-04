@@ -10,8 +10,10 @@ import { TestimonialsSection } from "./TestimonialsSection";
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
-const between = (value: number, start: number, end: number) =>
-  clamp((value - start) / (end - start), 0, 1);
+const between = (value: number, start: number, end: number) => {
+  const progress = clamp((value - start) / (end - start), 0, 1);
+  return progress * progress * (3 - 2 * progress);
+};
 
 export function HomeIntroStage() {
   const { hero, projects } = portfolioData;
@@ -67,11 +69,11 @@ export function HomeIntroStage() {
 
       const heroFade = between(progress, 0.3, 0.6);
       const orbitOpacity = 1 - between(progress, 0.3, 0.7);
-      const orbitScale = 1 + 1.6 * between(progress, 0.35, 1.05);
+      const orbitScale = 1 + 1.15 * between(progress, 0.35, 1.05);
       const isCompact = window.innerWidth < 1025;
       const orbitPath = isCompact
-        ? `ellipse(${86 * orbitScale}% ${38 * orbitScale}% at 50% 100%)`
-        : `ellipse(${50 * orbitScale}% ${44 * orbitScale}% at 50% 100%)`;
+        ? `ellipse(${76 * orbitScale}% ${32 * orbitScale}% at 50% 100%)`
+        : `ellipse(${43 * orbitScale}% ${37 * orbitScale}% at 50% 100%)`;
       showLayer(heroRef.current, 1 - heroFade, -30 * heroFade);
       showLayer(
         statementRef.current,
@@ -139,7 +141,7 @@ export function HomeIntroStage() {
       <section
         ref={stageRef}
         aria-label="Introduction"
-        className="scroll-driven-stage relative h-[calc(250vh-3.5rem)]"
+        className="scroll-driven-stage relative h-[calc(300vh-3.5rem)]"
       >
         <a
           href="#capabilities"
@@ -166,7 +168,7 @@ export function HomeIntroStage() {
                       aria-hidden={isDuplicate}
                       tabIndex={isDuplicate ? -1 : 0}
                       data-orbit-card
-                      className="hero-orbit-card group absolute left-0 top-0 block w-[clamp(5rem,14.45vw,13rem)] transition-transform duration-150 ease-out active:scale-[0.97]"
+                      className="hero-orbit-card group absolute left-0 top-0 block w-[clamp(4.5rem,12vw,10.5rem)] transition-transform duration-300 ease-out active:scale-[0.97]"
                       style={{
                         animationDelay: `${(-90 * index) / orbitProjects.length}s`,
                       }}
@@ -179,7 +181,7 @@ export function HomeIntroStage() {
                         />
                         <span
                           aria-hidden="true"
-                          className="absolute inset-0 flex items-center justify-center bg-black/40 px-3 text-center text-sm text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                          className="absolute inset-0 flex items-center justify-center bg-black/40 px-3 text-center text-sm text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
                         >
                           {project.client}
                         </span>
@@ -195,11 +197,11 @@ export function HomeIntroStage() {
               className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-5"
               aria-hidden="false"
             >
-              <div className="-translate-y-[9vh] w-full max-w-[1200px] min-w-0 text-center md:-translate-y-[19vh]">
-                <p className="animate-hero-rise mb-5 text-lg text-[var(--muted)] md:text-xl">
+              <div className="-translate-y-[15vh] w-full max-w-[1080px] min-w-0 text-center md:-translate-y-[19vh]">
+                <p className="animate-hero-rise mb-5 text-base text-[var(--muted)] md:text-lg">
                   {hero.eyebrow}
                 </p>
-                <h1 className="w-full font-display text-[clamp(1.625rem,7vw,2.125rem)] leading-[1.05] tracking-[-0.045em] sm:text-5xl md:text-[clamp(2.4rem,4.5vw,4.5rem)]">
+                <h1 className="w-full font-display font-medium text-[var(--fg)] text-[clamp(1.875rem,7vw,2.5rem)] leading-[1.04] tracking-[-0.05em] sm:text-5xl md:text-[clamp(2.6rem,4vw,3.4rem)]">
                   {hero.headline
                     .split(/(?<=[.!?])\s+/)
                     .map((line, index) => (
@@ -213,7 +215,7 @@ export function HomeIntroStage() {
                     ))}
                 </h1>
                 <p
-                  className="animate-hero-rise mt-10 text-sm text-[var(--muted)]"
+                  className="animate-hero-rise mt-8 text-sm text-[var(--muted)]"
                   style={{ animationDelay: "180ms" }}
                 >
                   {hero.scrollPrompt}
@@ -280,7 +282,7 @@ export function HomeIntroStage() {
       <section className="static-stage mx-auto max-w-[1440px] space-y-16 px-5 py-20 sm:px-8">
         <div className="max-w-5xl">
           <p className="mb-5 text-lg text-[var(--muted)]">{hero.eyebrow}</p>
-          <h1 className="font-display text-[clamp(2.5rem,8vw,6.5rem)] leading-[0.98] tracking-[-0.06em]">
+          <h1 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.98] tracking-[-0.055em]">
             {hero.headline}
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
@@ -301,6 +303,7 @@ export function HomeIntroStage() {
               <div className="overflow-hidden rounded-[10px]">
                 <ProjectArtwork
                   project={project}
+                  showLabels={false}
                   className="aspect-[3/2] w-full"
                 />
               </div>

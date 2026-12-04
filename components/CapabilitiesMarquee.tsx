@@ -6,12 +6,12 @@ export function CapabilitiesMarquee() {
   return (
     <section
       id="capabilities"
-      aria-label="Core capabilities and stack"
+      aria-label="Selected disciplines"
       className="border-y border-[var(--border)] py-10 sm:py-12"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 mb-7">
         <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--muted)]">
-          Core capabilities &amp; stack
+          Selected disciplines
         </p>
       </div>
 

@@ -31,7 +31,7 @@ export function TestimonialsSection({
 
     const timeout = window.setTimeout(() => {
       setActiveIndex((current) => (current + 1) % testimonials.items.length);
-    }, 7000);
+    }, 9000);
     return () => window.clearTimeout(timeout);
   }, [active, activeIndex, paused, testimonials.items.length]);
 
@@ -60,7 +60,7 @@ export function TestimonialsSection({
       }`}
       {...interactionProps}
     >
-      <p className="font-display text-3xl leading-snug tracking-tight text-balance md:col-span-5 md:text-4xl">
+      <p className="font-display font-medium text-[var(--fg)] text-3xl leading-snug tracking-tight text-balance md:col-span-5 md:text-4xl">
         {testimonials.heading}
       </p>
 

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { useTheme } from "./ThemeProvider";
 
@@ -86,7 +86,7 @@ export function Header() {
         <Link
           href="/"
           aria-label={`${portfolioData.profile.name} — Home`}
-          className="flex h-8 items-center text-[17px] font-semibold tracking-[-0.03em] text-[var(--fg)]"
+          className="flex h-9 items-center text-[28px] font-semibold tracking-[-0.06em] text-[var(--fg)]"
         >
           {portfolioData.profile.wordmark}
         </Link>
@@ -94,16 +94,16 @@ export function Header() {
         {/* Right: Clock, Contact pill, Theme toggle, Menu */}
         <div ref={menuRef} className="relative flex items-center gap-2.5 sm:gap-3">
           {timeStr && (
-            <span className="hidden md:inline-flex items-center gap-1.5 text-xs text-[var(--muted)] tabular-nums tracking-tight mr-2">
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-[var(--muted)] tabular-nums tracking-tight mr-2">
               <span>{portfolioData.profile.location}</span>
               <span aria-hidden="true">·</span>
-              <span>{timeStr}</span>
+              <span className="hidden md:inline">{timeStr}</span>
             </span>
           )}
 
           <Link
             href="/contact"
-            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[var(--pill-bg)] px-4 py-1.5 text-xs font-medium text-[var(--pill-fg)] transition-opacity hover:opacity-85"
+            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[var(--pill-bg)] px-4 py-2 text-xs font-medium text-[var(--pill-fg)] transition-opacity hover:opacity-85"
           >
             Contact
           </Link>
@@ -114,13 +114,9 @@ export function Header() {
             aria-label={
               theme === "light" ? "Switch to dark mode" : "Switch to light mode"
             }
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] text-[var(--fg)] transition-colors hover:bg-[var(--fg)]/5 cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--fg)] transition-transform hover:scale-110 cursor-pointer"
           >
-            {theme === "light" ? (
-              <Moon className="h-3.5 w-3.5" />
-            ) : (
-              <Sun className="h-3.5 w-3.5" />
-            )}
+            <span className={`h-2.5 w-2.5 rounded-full ${theme === "light" ? "bg-[#1b1b1c]" : "bg-[#f5f5f4]"}`} />
           </button>
 
           <button
@@ -128,7 +124,7 @@ export function Header() {
             onClick={() => (menuOpen ? closeMenu() : openMenu())}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-8 items-center gap-2 rounded-full border border-[var(--border)] px-3.5 text-xs font-medium text-[var(--fg)] transition-colors hover:bg-[var(--fg)]/5 cursor-pointer"
+            className="inline-flex h-8 items-center gap-2 px-2 text-xs font-medium text-[var(--fg)] transition-opacity hover:opacity-65 cursor-pointer"
           >
             {menuOpen ? (
               <X className="h-3.5 w-3.5" />

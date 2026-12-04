@@ -49,6 +49,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
             <div className="aspect-[16/11] w-full overflow-hidden rounded-[10px] border border-[var(--border)]">
               <ProjectArtwork
                 project={project}
+                showLabels={false}
                 className="h-full w-full transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>

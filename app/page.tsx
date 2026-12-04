@@ -3,6 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { HomeIntroStage } from "@/components/HomeIntroStage";
 import { CapabilitiesMarquee } from "@/components/CapabilitiesMarquee";
+import { ProjectArtwork } from "@/components/ProjectArtwork";
+import { AnimatedMetric } from "@/components/AnimatedMetric";
 
 export default function HomePage() {
   const { approach, kpis, cta, profile } = portfolioData;
@@ -12,6 +14,88 @@ export default function HomePage() {
       <HomeIntroStage />
 
       <CapabilitiesMarquee />
+
+      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28">
+        <div className="mb-10 flex flex-col gap-6 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-3xl">
+            <p className="mb-5 text-xs font-medium uppercase tracking-[0.16em] text-[var(--muted)]">
+              Selected work · 2023—25
+            </p>
+            <h2 className="text-[2rem] font-medium tracking-[-0.04em] leading-[1.05] sm:text-[3.25rem]">
+              A few projects, shaped with care.
+            </h2>
+          </div>
+          <Link
+            href="/work"
+            className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-[var(--fg)] underline decoration-[var(--border)] underline-offset-4 transition-opacity hover:opacity-65"
+          >
+            <span>View all work</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {portfolioData.projects.slice(0, 3).map((project) => (
+            <Link
+              key={project.slug}
+              href={`/work/${project.slug}`}
+              className="group block"
+            >
+              <div className="aspect-[16/11] overflow-hidden rounded-[10px] border border-[var(--border)]">
+                <ProjectArtwork
+                  project={project}
+                  showLabels={false}
+                  className="h-full w-full transition-transform duration-500 group-hover:scale-[1.025]"
+                />
+              </div>
+              <div className="mt-4 flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="text-lg font-medium tracking-tight">{project.title}</h3>
+                  <p className="mt-1 text-xs text-[var(--muted)]">
+                    {project.client} <span aria-hidden="true">·</span> {project.category}
+                  </p>
+                </div>
+                <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[var(--muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--fg)]" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section
+        aria-label="Selected collaborations"
+        className="border-y border-[var(--border)] py-8 sm:py-10"
+      >
+        <div className="mx-auto mb-6 max-w-[1440px] px-5 sm:px-8">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--muted)]">
+            Selected collaborations
+          </p>
+        </div>
+        <div className="overflow-hidden">
+          <div className="animate-marquee flex w-max items-center">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                aria-hidden={copy === 1}
+                className="flex shrink-0 items-center"
+              >
+                {portfolioData.projects.map((project) => (
+                  <span
+                    key={`${copy}-${project.client}`}
+                    className="flex items-center whitespace-nowrap text-lg font-medium tracking-[-0.035em] text-[var(--fg)]/50 sm:text-2xl"
+                  >
+                    {project.client}
+                    <span
+                      aria-hidden="true"
+                      className="mx-7 h-1 w-1 shrink-0 rounded-full bg-[var(--muted)]/50 sm:mx-10"
+                    />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 01 / 02 / 03 Numbered Approach List */}
       <section className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 sm:py-32">
@@ -56,11 +140,11 @@ export default function HomePage() {
             {kpis.heading}
           </h2>
 
-          <div className="grid grid-cols-1 gap-12 sm:grid-cols-3 sm:gap-8">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
             {kpis.items.map((kpi) => (
               <div key={kpi.value} className="space-y-3">
-                <p className="text-[3.5rem] font-medium tracking-[-0.04em] tabular-nums leading-none sm:text-[4.5rem] lg:text-[5.5rem]">
-                  {kpi.value}
+                <p className="text-[3.5rem] font-medium tracking-[-0.04em] tabular-nums leading-none md:text-[4rem] lg:text-[5rem] xl:text-[5.5rem]">
+                  <AnimatedMetric value={kpi.value} />
                 </p>
                 <p className="max-w-xs text-sm leading-relaxed text-[var(--muted)]">
                   {kpi.linkSlug ? (

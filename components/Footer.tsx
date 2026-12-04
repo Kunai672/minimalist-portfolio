@@ -51,10 +51,10 @@ export function Footer() {
               Capabilities
             </h3>
             <ul className="space-y-2.5 text-sm text-[var(--fg)]/80">
-              <li>Design Systems</li>
-              <li>Next.js Flagships</li>
+              <li>Brand Identity</li>
+              <li>Product Design</li>
+              <li>Creative Development</li>
               <li>Motion &amp; Interaction</li>
-              <li>Product Strategy</li>
             </ul>
           </div>
 
@@ -89,21 +89,13 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Monumental Full-Width Wordmark — dramatic, nelty-style */}
-        <div className="overflow-hidden py-6 sm:py-10 select-none">
-          <p
-            aria-hidden="true"
-            className="text-center font-semibold tracking-[-0.06em] leading-[0.80] text-[var(--fg)]/10"
-            style={{ fontSize: "clamp(5rem, 24vw, 22rem)" }}
-          >
-            {profile.wordmark}
-          </p>
-        </div>
-
         {/* Bottom Legal Bar */}
         <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-6 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
+          <span className="text-base font-semibold tracking-[-0.05em] text-[var(--fg)]">
+            {profile.wordmark}
+          </span>
           <span>{profile.availability}</span>
-          <span>Designed &amp; engineered with Next.js</span>
+          <span>Designed &amp; built with care</span>
         </div>
       </div>
     </footer>

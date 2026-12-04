@@ -43,13 +43,13 @@ export const portfolioData = {
   profile: {
     name: "Alex Mercer",
     wordmark: "mercer",
-    role: "Design Engineer",
+    role: "Independent Design Engineer",
     location: "New York",
     timezone: "America/New_York",
     locationFull: "New York, NY",
     availability: "Available for select Q1 projects",
     email: "hello@alexmercer.dev",
-    tagline: "Modern tools. Timeless craft.",
+    tagline: "Independent by choice. Intentional by design.",
     bio: [
       "I'm a design engineer bridging Swiss editorial restraint with modern web architecture. Over the past six years, I've partnered with founders, studios, and product teams to ship interfaces that feel effortless, fast, and unmistakable.",
       "Every engagement combines brand clarity, systems thinking, and production-grade Next.js engineering—built without bloat, templates, or short-lived trends.",
@@ -62,13 +62,13 @@ export const portfolioData = {
   },
 
   hero: {
-    eyebrow: "Design Engineer",
-    headline: "Digital products everywhere. Remarkable ones are rare.",
+    eyebrow: "Independent design engineer",
+    headline: "Thoughtful digital experiences, built to last.",
     scrollPrompt: "Scroll to explore",
     blurStatement:
-      "I design and engineer brands, web platforms, and interactive products built to stand apart—and endure.",
-    rollingPrefix: "I craft:",
-    rollingWords: ["Interfaces", "Design Systems", "Web Products"],
+      "I bring design and engineering together to turn complex ideas into clear products, distinctive identities, and memorable web experiences.",
+    rollingPrefix: "I work across:",
+    rollingWords: ["Digital Products", "Distinctive Brands", "Creative Development"],
   },
 
   projects: [
@@ -261,15 +261,14 @@ export const portfolioData = {
   },
 
   capabilitiesMarquee: [
-    "Next.js App Router",
-    "TypeScript",
+    "Digital Strategy",
+    "Brand Identity",
+    "Product Design",
+    "Art Direction",
+    "Creative Development",
     "Design Systems",
-    "Motion Choreography",
-    "Product Strategy",
-    "Editorial Typography",
-    "Accessibility",
-    "Performance Engineering",
-    "Interactive Prototypes",
+    "Motion & Interaction",
+    "Next.js Engineering",
   ],
 
   approach: {
