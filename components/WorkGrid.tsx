@@ -26,7 +26,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
               onClick={() => setKind(k)}
               className={`h-10 cursor-pointer rounded-full px-5 text-sm transition-colors duration-200 ${ease} ${
                 k === kind
-                  ? "bg-foreground text-background"
+                  ? "bg-accent text-accent-foreground"
                   : "bg-surface text-foreground hover:bg-border"
               }`}
             >
@@ -41,7 +41,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
         >
           <span
             aria-hidden="true"
-            className={`bg-foreground absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full transition-transform duration-300 ${ease}`}
+            className={`bg-accent absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full transition-transform duration-300 ${ease}`}
             style={{ transform: view === "grid" ? "none" : "translateX(100%)" }}
           />
           {(["grid", "list"] as const).map((v) => (
@@ -51,7 +51,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
               aria-pressed={view === v}
               onClick={() => setView(v)}
               className={`relative z-10 cursor-pointer rounded-full px-5 text-sm capitalize transition-colors delay-100 duration-200 ${
-                view === v ? "text-background" : "text-foreground"
+                view === v ? "text-accent-foreground" : "text-foreground"
               }`}
             >
               {v}

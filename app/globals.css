@@ -1,34 +1,44 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
-  --c-background: #fff;
-  --c-foreground: #1b1b1c;
-  --c-foreground-muted: #0000009e;
-  --c-foreground-soft: #0000008a;
-  --c-border: #0000001a;
-  --c-surface: #f5f5f4;
+  --c-forest: #10261d;
+  --c-forest-deep: #0b1d16;
+  --c-forest-light: #1a3529;
+  --c-beige: #efe4ce;
+  --c-beige-soft: #e4d6bc;
+  --c-amber: #d08c45;
+  --c-secondary: var(--c-beige);
+
+  --c-background: var(--c-forest);
+  --c-foreground: var(--c-secondary);
+  --c-foreground-muted: #efe4cead;
+  --c-foreground-soft: #efe4ce85;
+  --c-border: #efe4ce26;
+  --c-surface: #183328;
+  --c-accent: var(--c-amber);
+  --c-accent-foreground: var(--c-forest);
 }
 
-.dark {
-  --c-background: #1b1b1c;
-  --c-foreground: #fff;
-  --c-foreground-muted: #ffffffa6;
-  --c-foreground-soft: #ffffff85;
-  --c-border: #ffffff1a;
-  --c-surface: #232324;
+.light {
+  --c-background: #e9ddc8;
+  --c-foreground: var(--c-forest);
+  --c-foreground-muted: #10261da8;
+  --c-foreground-soft: #10261d80;
+  --c-border: #10261d24;
+  --c-surface: #f4ebda;
+  --c-accent: #9b551c;
+  --c-accent-foreground: #f6eddc;
 }
 
 :root,
-.dark {
+.light {
   --bg: var(--c-background);
   --fg: var(--c-foreground);
   --muted: var(--c-foreground-muted);
   --border: var(--c-border);
   --surface: var(--c-surface);
-  --pill-bg: var(--c-foreground);
-  --pill-fg: var(--c-background);
+  --pill-bg: var(--c-accent);
+  --pill-fg: var(--c-accent-foreground);
 }
 
 @theme inline {
@@ -38,6 +48,14 @@
   --color-foreground-soft: var(--c-foreground-soft);
   --color-border: var(--c-border);
   --color-surface: var(--c-surface);
+  --color-secondary: var(--c-secondary);
+  --color-forest: var(--c-forest);
+  --color-forest-deep: var(--c-forest-deep);
+  --color-forest-light: var(--c-forest-light);
+  --color-beige: var(--c-beige);
+  --color-beige-soft: var(--c-beige-soft);
+  --color-accent: var(--c-accent);
+  --color-accent-foreground: var(--c-accent-foreground);
   --font-sans: var(--font-manrope), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-display: var(--font-manrope), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --text-xs: 13px;
@@ -96,8 +114,8 @@ body {
 }
 
 ::selection {
-  background: var(--c-foreground);
-  color: var(--c-background);
+  background: var(--c-accent);
+  color: var(--c-accent-foreground);
 }
 
 @media (prefers-reduced-motion: reduce) {

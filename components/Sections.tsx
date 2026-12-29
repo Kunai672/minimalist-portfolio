@@ -14,7 +14,7 @@ export function SectionHeading({
     <>
       {eyebrow && (
         <Reveal>
-          <p className="text-foreground-soft text-lg md:text-xl">{eyebrow}</p>
+          <p className="text-accent text-lg md:text-xl">{eyebrow}</p>
         </Reveal>
       )}
       <h2 className="text-foreground mt-6 max-w-5xl text-3xl leading-snug tracking-tight md:text-4xl">
@@ -74,7 +74,7 @@ export function PillLink({
   return (
     <Link
       href={href}
-      className="group bg-foreground text-background focus-visible:outline-foreground inline-flex h-12 items-center gap-2 rounded-full px-6 text-[14px] transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97]"
+      className="group bg-accent text-accent-foreground focus-visible:outline-accent inline-flex h-12 items-center gap-2 rounded-full px-6 text-[14px] transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97]"
     >
       {children}
       <Arrow />

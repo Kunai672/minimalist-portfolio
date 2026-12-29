@@ -105,7 +105,7 @@ export function Header() {
           </p>
           <Link
             href="/contact"
-            className={`bg-foreground text-background hidden h-10 items-center rounded-full px-4 text-sm transition-[opacity,transform] duration-150 ${ease} hover:opacity-80 active:scale-[0.97] md:inline-flex`}
+            className={`bg-accent text-accent-foreground hidden h-10 items-center rounded-full px-4 text-sm transition-[opacity,transform] duration-150 ${ease} hover:opacity-80 active:scale-[0.97] md:inline-flex`}
           >
             Contact
           </Link>

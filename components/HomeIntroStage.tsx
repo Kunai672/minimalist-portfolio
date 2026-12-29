@@ -148,7 +148,7 @@ export function HomeIntroStage() {
     >
       <a
         href="#apres-hero"
-        className="focus:bg-foreground focus:text-background sr-only focus:not-sr-only focus:absolute focus:top-24 focus:left-1/2 focus:z-50 focus:-translate-x-1/2 focus:rounded-full focus:px-4 focus:py-2 focus:text-sm"
+        className="focus:bg-accent focus:text-accent-foreground sr-only focus:not-sr-only focus:absolute focus:top-24 focus:left-1/2 focus:z-50 focus:-translate-x-1/2 focus:rounded-full focus:px-4 focus:py-2 focus:text-sm"
       >
         Skip intro
       </a>
@@ -178,13 +178,13 @@ export function HomeIntroStage() {
                       tabIndex={index >= projects.length ? -1 : 0}
                       className="group pointer-events-auto block w-[var(--card-w)] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]"
                     >
-                      <div className="relative overflow-hidden rounded-[10px] shadow-[0_6px_20px_rgba(27,27,28,0.08)]">
+                      <div className="relative overflow-hidden rounded-[10px] shadow-[0_6px_20px_rgba(11,29,22,0.16)]">
                         <ProjectArtwork
                           project={project}
                           showLabels={false}
                           className="aspect-[3/2] w-full"
                         />
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/40 text-white opacity-0 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:opacity-100 group-focus-visible:opacity-100">
+                        <div className="absolute inset-0 flex items-center justify-center bg-forest-deep/70 text-beige opacity-0 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:opacity-100 group-focus-visible:opacity-100">
                           <span className="block text-center text-[14px] leading-tight">
                             {project.client}
                           </span>
@@ -203,7 +203,7 @@ export function HomeIntroStage() {
           >
             <div className="-translate-y-[9vh] md:-translate-y-[21vh]">
               <div className="max-w-sm text-center sm:max-w-5xl">
-                <p className="animate-hero-rise text-foreground-soft mb-5 text-lg motion-reduce:animate-none md:text-xl">
+                <p className="animate-hero-rise text-accent mb-5 text-lg motion-reduce:animate-none md:text-xl">
                   {hero.eyebrow}
                 </p>
                 <p className="text-foreground font-display text-[34px] leading-[1.05] tracking-tight sm:text-5xl md:text-[clamp(40px,min(7vh,4.4vw),88px)]">

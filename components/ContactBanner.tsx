@@ -26,10 +26,10 @@ export function ContactBanner() {
                 idx === i ? "translate-y-0 opacity-100 blur-none" : "translate-y-3 opacity-0 blur-sm"
               }`}
             >
-              <p className="font-display text-[clamp(28px,4.6vw,64px)] leading-[1.08] tracking-tight text-balance text-white">
+              <p className="font-display text-[clamp(28px,4.6vw,64px)] leading-[1.08] tracking-tight text-balance text-beige">
                 « {short(t.quote)} »
               </p>
-              <p className="mt-6 text-base text-white/60 md:text-lg">
+              <p className="mt-6 text-base text-beige/60 md:text-lg">
                 {t.author}, {t.company}
               </p>
             </div>

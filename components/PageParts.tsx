@@ -66,11 +66,11 @@ export function DarkBanner({
 }) {
   return (
     <div
-      className={`relative isolate w-full overflow-hidden rounded-3xl bg-[#0d0e12] ${className}`}
+      className={`relative isolate w-full overflow-hidden rounded-3xl bg-forest-deep ${className}`}
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(60%_90%_at_20%_10%,rgba(120,130,255,0.35),transparent),radial-gradient(50%_80%_at_85%_90%,rgba(255,120,160,0.28),transparent),radial-gradient(40%_60%_at_60%_20%,rgba(80,220,200,0.2),transparent)]"
+        className="absolute inset-0 bg-[radial-gradient(60%_90%_at_20%_10%,rgba(208,140,69,0.4),transparent),radial-gradient(50%_80%_at_85%_90%,rgba(239,228,206,0.18),transparent),radial-gradient(40%_60%_at_60%_20%,rgba(38,78,56,0.5),transparent)]"
       />
       <div
         aria-hidden="true"

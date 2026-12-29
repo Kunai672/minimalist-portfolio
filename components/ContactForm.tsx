@@ -8,7 +8,7 @@ const projectTypes = ["Website", "Web app", "Online store", "Performance audit",
 const budgets = ["$2,000 to $5,000", "$5,000 to $10,000", "$10,000 to $20,000", "Over $20,000", "I don't know yet"];
 
 const line =
-  "border-foreground/35 focus:border-foreground placeholder:text-foreground/35 text-foreground w-full border-0 border-b bg-transparent px-0 pt-1 pb-3 text-lg outline-none transition-colors";
+  "border-foreground/35 focus:border-accent placeholder:text-foreground/35 text-foreground w-full border-0 border-b bg-transparent px-0 pt-1 pb-3 text-lg outline-none transition-colors";
 
 function Chips({
   legend,
@@ -31,9 +31,9 @@ function Chips({
             type="button"
             aria-pressed={value === o}
             onClick={() => onChange(value === o ? "" : o)}
-            className={`focus-visible:outline-foreground h-10 cursor-pointer rounded-full px-3.5 text-sm transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] ${
+            className={`focus-visible:outline-accent h-10 cursor-pointer rounded-full px-3.5 text-sm transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] ${
               value === o
-                ? "bg-foreground text-background"
+                ? "bg-accent text-accent-foreground"
                 : "bg-background text-foreground hover:bg-border"
             }`}
           >
@@ -132,7 +132,7 @@ export function ContactForm() {
               )}
               <button
                 type="submit"
-                className="group bg-foreground text-background focus-visible:outline-foreground inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-base transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:opacity-90 active:scale-[0.97]"
+                className="group bg-accent text-accent-foreground focus-visible:outline-accent inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-base transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:opacity-90 active:scale-[0.97]"
               >
                 {sent ? "Opening your mail app…" : "Send my request"}
                 <span aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5">

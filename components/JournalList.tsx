@@ -50,9 +50,9 @@ export function JournalList({ posts }: { posts: Post[] }) {
                 <div className="transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.015]">
                   <div
                     aria-hidden="true"
-                    className="relative isolate flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl bg-[#0d0e12] text-white"
+                    className="relative isolate flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl bg-forest-deep text-beige"
                   >
-                    <div className="absolute inset-0 bg-[radial-gradient(70%_90%_at_20%_10%,rgba(120,130,255,0.35),transparent),radial-gradient(60%_80%_at_85%_90%,rgba(255,120,160,0.28),transparent)]" />
+                    <div className="absolute inset-0 bg-[radial-gradient(70%_90%_at_20%_10%,rgba(208,140,69,0.4),transparent),radial-gradient(60%_80%_at_85%_90%,rgba(239,228,206,0.18),transparent)]" />
                     <span className="font-display relative px-8 text-center text-[clamp(28px,3vw,46px)] leading-[0.95] tracking-tight text-balance">
                       {p.title}
                     </span>

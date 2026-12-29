@@ -38,7 +38,7 @@ export default function AboutPage() {
                 stack.map((s) => (
                   <span
                     key={`${c}-${s}`}
-                    className="font-display flex shrink-0 items-center px-6 text-base tracking-tight text-white/85 md:px-10 md:text-xl"
+                    className="font-display flex shrink-0 items-center px-6 text-base tracking-tight text-beige/85 md:px-10 md:text-xl"
                   >
                     {s}
                   </span>
@@ -89,7 +89,7 @@ export default function AboutPage() {
               <li key={s}>
                 <Reveal>
                   <span className="text-foreground-muted flex items-center gap-2.5 text-base">
-                    <span className="bg-foreground-soft size-1.5 rounded-full" />
+                    <span className="bg-accent size-1.5 rounded-full" />
                     {s}
                   </span>
                 </Reveal>

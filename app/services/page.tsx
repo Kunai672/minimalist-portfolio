@@ -32,7 +32,7 @@ export default function ServicesPage() {
             <span className="text-foreground-muted hidden text-sm sm:inline">Build · Attract · Convert</span>
             <a
               href="/contact"
-              className="bg-foreground text-background inline-flex h-9 items-center rounded-full px-4 text-sm whitespace-nowrap transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]"
+              className="bg-accent text-accent-foreground inline-flex h-9 items-center rounded-full px-4 text-sm whitespace-nowrap transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]"
             >
               Talk about your project
             </a>

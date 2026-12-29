@@ -72,7 +72,7 @@ async function CaseStudy({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group bg-foreground text-background inline-flex h-9 w-full shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-sm whitespace-nowrap md:w-auto"
+                  className="group bg-accent text-accent-foreground inline-flex h-9 w-full shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-sm whitespace-nowrap md:w-auto"
                 >
                   Visit the site
                   <Arrow />
@@ -89,7 +89,7 @@ async function CaseStudy({
             className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl px-[6%] md:aspect-[16/10]"
             style={{ backgroundColor: project.accentBg }}
           >
-            <div className="aspect-video w-full overflow-hidden rounded-[clamp(6px,1vw,14px)] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] ring-1 ring-white/10">
+            <div className="aspect-video w-full overflow-hidden rounded-[clamp(6px,1vw,14px)] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] ring-1 ring-beige/15">
               <ProjectArtwork project={project} showLabels={false} large className="h-full w-full" />
             </div>
           </div>

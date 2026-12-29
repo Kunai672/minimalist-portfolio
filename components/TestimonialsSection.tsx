@@ -53,7 +53,7 @@ export function TestimonialsSection({ active = true }: { active?: boolean }) {
                   {on && (
                     <span
                       key={`${item.id}-${active}`}
-                      className="bg-foreground absolute inset-0 origin-left"
+                      className="bg-accent absolute inset-0 origin-left"
                       style={{
                         transform: "scaleX(0)",
                         animation: active
@@ -83,7 +83,7 @@ export function TestimonialsSection({ active = true }: { active?: boolean }) {
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-5 md:row-start-2 md:self-start">
         <Link
           href="/contact"
-          className={`group bg-foreground text-background inline-flex h-12 items-center gap-2 rounded-full px-6 text-[14px] transition-[transform,opacity] duration-150 ${ease} hover:opacity-85 active:scale-[0.97]`}
+          className={`group bg-accent text-accent-foreground inline-flex h-12 items-center gap-2 rounded-full px-6 text-[14px] transition-[transform,opacity] duration-150 ${ease} hover:opacity-85 active:scale-[0.97]`}
         >
           {cta.buttonLabel}
           <Arrow />
